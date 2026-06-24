@@ -1,0 +1,18 @@
+{
+    "manifest_version": 3,
+    "name": "Webhook Scraper",
+    "version": "1.0",
+    "permissions": ["scripting", "storage"],
+    "host_permissions": ["<all_urls>", "https://webhook.site/*", "https://api.zeerosports.com/*"],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "options_page": "options.html",
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"]
+      }
+    ]
+  }
+  

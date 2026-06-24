@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webhook Scraper — Options</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #0b0f14;
+        --fg: #e6edf3;
+        --muted: #9da7b1;
+        --card: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.14);
+        --accent: #6aa6ff;
+        --danger: #ff6a6a;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f6f8fa;
+          --fg: #111827;
+          --muted: #6b7280;
+          --card: rgba(17, 24, 39, 0.04);
+          --border: rgba(17, 24, 39, 0.12);
+          --accent: #2563eb;
+          --danger: #dc2626;
+        }
+      }
+      body {
+        margin: 0;
+        font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px 18px 40px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 650;
+      }
+      p {
+        margin: 0 0 16px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      input[type="url"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--fg);
+        outline: none;
+      }
+      input[type="url"]:focus {
+        border-color: var(--accent);
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 9px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--fg);
+        cursor: pointer;
+      }
+      button.primary {
+        border-color: color-mix(in oklab, var(--accent), var(--border) 55%);
+        background: color-mix(in oklab, var(--accent), transparent 86%);
+      }
+      button.danger {
+        border-color: color-mix(in oklab, var(--danger), var(--border) 55%);
+        background: color-mix(in oklab, var(--danger), transparent 86%);
+      }
+      .status {
+        margin-left: auto;
+        color: var(--muted);
+        min-height: 20px;
+      }
+      .status.ok {
+        color: color-mix(in oklab, var(--accent), white 25%);
+      }
+      .status.err {
+        color: var(--danger);
+      }
+      .hint {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+          "Courier New", monospace;
+        font-size: 12px;
+      }
+      .selectors-section {
+        margin-top: 24px;
+      }
+      .selector-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .selector-header {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .selector-header input[type="text"] {
+        flex: 1;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--fg);
+        outline: none;
+        font-size: 13px;
+      }
+      .selector-header input[type="text"]:focus {
+        border-color: var(--accent);
+      }
+      .selector-header input[type="text"]::placeholder {
+        color: var(--muted);
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--fg);
+        outline: none;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+          "Courier New", monospace;
+        font-size: 12px;
+        resize: vertical;
+        min-height: 60px;
+      }
+      textarea:focus {
+        border-color: var(--accent);
+      }
+      .remove-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      .add-selector-btn {
+        width: 100%;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Webhook Scraper — Options</h1>
+      <p>Set the webhook URL where scraped data should be POSTed.</p>
+
+      <div class="card">
+        <label for="webhookUrl">Webhook URL</label>
+        <input id="webhookUrl" type="url" placeholder="https://example.com/webhook" />
+
+        <div class="row">
+          <button id="saveBtn" class="primary" type="button">Save</button>
+          <button id="resetBtn" class="danger" type="button">Reset to default</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+
+        <div class="hint">
+          Current value is stored in <code>chrome.storage.sync</code> under key <code>webhookUrl</code>.
+        </div>
+      </div>
+
+      <div class="selectors-section">
+        <h1>CSS Selectors</h1>
+        <p>Add CSS selectors to scrape specific elements from pages. Each selector will extract text content from matching elements.</p>
+
+        <div id="selectorsContainer"></div>
+
+        <button id="addSelectorBtn" class="primary add-selector-btn" type="button">+ Add Selector</button>
+
+        <div class="hint" style="margin-top: 12px;">
+          <strong>How to use:</strong><br>
+          1. Right-click on an element in the page and select "Inspect"<br>
+          2. In DevTools, right-click the element and select "Copy" → "Copy selector"<br>
+          3. Paste the selector here and give it a name (e.g., "Product Name", "Price")<br>
+          4. The extension will scrape all matching elements and send them to the webhook
+        </div>
+      </div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
+
